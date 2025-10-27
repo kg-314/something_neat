@@ -1,0 +1,20 @@
+{% extends 'neet_things/base.html' %}
+
+{% block content %}
+
+    <p>Topics</p>
+
+    <a href="{% url 'neet_things:new_topic' %}">Add a new topic</a>
+    <ul>
+        {% for topic in topics %}
+            <li>
+                <a href="{% url 'neet_things:topic' topic.id %}">
+                    {{ topic.text }}
+                </a>
+            </li>
+        {% empty %}
+            <li>No topics have been added yet.</li>
+        {% endfor %}
+    </ul>
+
+{% endblock content %}

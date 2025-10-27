@@ -1,0 +1,14 @@
+{% extends "neet_things/base.html" %}
+
+{% block content %}
+
+    <p><a href="{% url 'neet_things:topic' topic.id %}">{{ topic }}</a></p>
+
+    <p>Edit entry:</p>
+    <form action="{% url 'neet_things:edit_entry' entry.id %}" method='post'>
+        {% csrf_token %}
+        {{ form.as_div }}
+        <button name='submit'>Save changes</button>
+    </form>
+
+{% endblock content %}
